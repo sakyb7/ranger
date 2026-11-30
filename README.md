@@ -249,6 +249,10 @@ Bundled locally; no code is loaded from the internet.
 
 The license files are in `js/dist/`.
 
+## Contributing
+
+Bug reports, false-positive reports, new detection rules and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. To report a security issue in Ranger itself, use [private vulnerability reporting](../../security/advisories/new) instead of a public issue.
+
 ## License
 
 Ranger is released under the [MIT License](LICENSE). The bundled third-party libraries keep their own licenses (see above).
