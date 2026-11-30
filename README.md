@@ -28,20 +28,22 @@ It collects the attack surface of the page you are on, including links, scripts,
 > ⚠️ **For authorised testing only.** Use Ranger only on targets you own or have explicit permission to test (for example, in-scope bug-bounty programs).
 
 <p align="center">
-  <img src="docs/screenshots/popup.png" alt="Ranger popup: overview with favicon hash and hidden-file probe, control panel with active scope, headers and User-Agent" width="480">
+  <img src="docs/demo.gif" alt="Demo: Ranger computes a favicon hash, shows active control-panel features, lists page inputs and comments, scans the page's JavaScript for endpoints, secrets and DOM XSS sinks, and opens the proxy panel" width="440">
 </p>
 
 ## Screenshots
 
-| Page analysis | Endpoints |
+| Popup & control panel | Proxy panel |
 |---|---|
+| <img src="docs/screenshots/popup.png" alt="Overview with favicon hash and hidden-file probe, control panel with active scope, headers and User-Agent" width="420"> | <img src="docs/screenshots/proxy.png" alt="Proxy settings with Burp preset" width="420"> |
+| **Page analysis** | **Endpoints** |
 | <img src="docs/screenshots/page-analysis.png" alt="Links, JS links, JavaScript, inputs and comments of the page" width="420"> | <img src="docs/screenshots/endpoints.png" alt="Endpoints found in inline and external JavaScript" width="420"> |
 | **Secrets** | **DOM XSS sinks & postMessage** |
 | <img src="docs/screenshots/secrets.png" alt="Leaked API keys ranked by severity" width="420"> | <img src="docs/screenshots/dom-sinks.png" alt="DOM sink findings explained in plain language" width="420"> |
-| **Proxy panel** | **Tools page** |
-| <img src="docs/screenshots/proxy.png" alt="Proxy settings with Burp preset" width="420"> | <img src="docs/screenshots/tools.png" alt="Encoder / decoder, JS deobfuscator and favicon hash tools" width="420"> |
 
-<sub>Screenshots taken on a local demo page. The keys shown are fake examples.</sub>
+<p align="center"><b>Tools page</b><br><img src="docs/screenshots/tools.png" alt="Encoder / decoder, JS deobfuscator and favicon hash tools" width="720"></p>
+
+<sub>Demo and screenshots taken on a local demo page. The keys shown are fake examples.</sub>
 
 ## Features
 
@@ -220,7 +222,7 @@ The Chrome package is signed with a private key at `../ranger-key.pem`, created 
 
 ```
 manifest.json        Extension manifest (Chrome + Firefox)
-docs/                README logo and screenshots (not included in the packages)
+docs/                README logo, demo GIF and screenshots (not included in the packages)
 build.sh             Builds the .crx (Chrome) and .xpi (Firefox) packages
 index.html           Popup
 data.html            Site Data page
