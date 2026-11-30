@@ -43,38 +43,123 @@ Every feature that is switched on gets a green border on its tile and a badge in
 
 ## Installation
 
-Ranger is not in the browser stores yet. Load it from source:
+Ranger is not in the Chrome Web Store or on Firefox Add-ons yet. Install it with one of the methods below.
 
-### Chrome / Edge / Brave
-1. Download or clone this repository.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the `ranger` folder (the one containing `manifest.json`).
+| Browser | Recommended method | Survives a browser restart? |
+|---|---|---|
+| Chrome, Edge, Brave, Opera | [Load unpacked](#chrome-load-unpacked-recommended) | ✅ Yes |
+| Chrome on Linux | [Load unpacked](#chrome-load-unpacked-recommended) or the [`.crx` file](#chrome-install-the-crx-file) | ✅ Yes |
+| Firefox | [Temporary add-on](#firefox-temporary-add-on) | ❌ No, load it again after a restart |
+| Firefox Developer Edition / Nightly / ESR | [`.xpi` file](#firefox-install-the-xpi-file) | ✅ Yes |
 
-### Firefox (121 or newer)
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on…** and select `manifest.json`.
-3. Firefox asks for host permission the first time. Allow access to all websites, or Ranger cannot analyse pages.
+### Step 1: Download Ranger
 
-> Temporary add-ons are removed when Firefox restarts. For a permanent install, the extension has to be signed through [addons.mozilla.org](https://addons.mozilla.org/developers/).
+Choose one:
 
-### From the packaged files (.crx / .xpi)
-Download `ranger-<version>.crx` or `ranger-<version>.xpi` from the [Releases](../../releases) page.
+- **Download ZIP:** on this repository's page click **Code → Download ZIP**, then extract it. You get a folder such as `ranger-main`.
+- **Clone with git:**
+  ```bash
+  git clone https://github.com/sakyb7/ranger.git
+  ```
+- **Packaged files (v0.3.2):**
+  - Chrome: [⬇ ranger-0.3.2.crx](https://github.com/sakyb7/ranger/releases/download/v0.3.2/ranger-0.3.2.crx)
+  - Firefox: [⬇ ranger-0.3.2.xpi](https://github.com/sakyb7/ranger/releases/download/v0.3.2/ranger-0.3.2.xpi)
 
-- **Chrome (.crx):** open `chrome://extensions`, turn on **Developer mode** and drag the `.crx` file onto the page.
-  On Windows and macOS, Chrome disables extensions installed from outside the Chrome Web Store. Use **Load unpacked** there instead.
-- **Firefox (.xpi):** the package is not signed by Mozilla, so release Firefox refuses it. It installs in **Firefox Developer Edition, Nightly or ESR**:
-  1. In `about:config`, set `xpinstall.signatures.required` to `false`.
-  2. Open `about:addons`, click ⚙ and choose **Install Add-on From File…**, then select the `.xpi`.
+  Older and newer versions are on the [Releases](../../releases) page.
 
-### Building the packages
+Keep the folder somewhere permanent, such as your Documents folder. Chrome loads Ranger from that folder every time it starts, so deleting or moving it removes the extension.
+
+---
+
+### Chrome: Load unpacked (recommended)
+
+This works in Chrome, Edge, Brave, Opera and other Chromium browsers, on Windows, macOS and Linux.
+
+1. Open a new tab and go to `chrome://extensions`.
+   Edge: `edge://extensions` · Brave: `brave://extensions` · Opera: `opera://extensions`
+2. Turn on **Developer mode** with the switch in the top-right corner. In Edge it is in the left sidebar.
+3. Click **Load unpacked**.
+4. Select the Ranger folder, the one that **directly contains `manifest.json`**. In a downloaded ZIP this is `ranger-main`, not a folder above it.
+5. Ranger appears in the list. Click the 🧩 **puzzle-piece icon** in the toolbar, then the 📌 **pin** next to Ranger, so its icon stays visible.
+6. Open any website and click the Ranger icon.
+
+> Chrome may show "Disable developer mode extensions" when it starts. Click ✕ to close it; Ranger keeps working.
+
+### Chrome: Install the .crx file
+
+This only works **on Linux**. On Windows and macOS, Chrome blocks `.crx` files from outside the Chrome Web Store, so use [Load unpacked](#chrome-load-unpacked-recommended) there.
+
+1. Download **[ranger-0.3.2.crx](https://github.com/sakyb7/ranger/releases/download/v0.3.2/ranger-0.3.2.crx)**.
+2. Go to `chrome://extensions` and turn on **Developer mode**.
+3. **Drag the `.crx` file** from your file manager onto the extensions page.
+4. Click **Add extension** in the confirmation box.
+
+If you already have Ranger loaded unpacked, remove that copy first so the two don't clash.
+
+---
+
+### Firefox: Temporary add-on
+
+This works in every Firefox version from 121 onwards. Firefox removes temporary add-ons when it closes, so repeat these steps after each restart.
+
+1. Go to `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…**.
+3. Open the Ranger folder and select **`manifest.json`**.
+4. [Give Ranger access to websites](#firefox-allow-website-access) (required).
+
+### Firefox: Install the .xpi file
+
+The `.xpi` is not signed by Mozilla. Normal Firefox refuses it with "This add-on could not be verified". It installs permanently in **Firefox Developer Edition, Nightly or ESR**:
+
+1. Go to `about:config` and accept the warning.
+2. Search for `xpinstall.signatures.required` and set it to **false** by double-clicking it.
+3. Download **[ranger-0.3.2.xpi](https://github.com/sakyb7/ranger/releases/download/v0.3.2/ranger-0.3.2.xpi)**.
+4. Go to `about:addons`, click the ⚙ gear icon and choose **Install Add-on From File…**.
+5. Select `ranger-0.3.2.xpi` and click **Add**.
+6. [Give Ranger access to websites](#firefox-allow-website-access) (required).
+
+### Firefox: Allow website access
+
+Firefox does not give extensions access to websites until you allow it. Without it, Ranger cannot analyse pages, edit cookies, apply header rules or scan JS files.
+
+- Open `about:addons`, click **Ranger → Permissions**, and turn on **Access your data for all websites**,
+- **or** click **Grant** on the yellow banner that Ranger's popup shows when access is missing.
+
+To keep the icon visible, click the 🧩 extensions button in the toolbar, open the ⚙ menu next to Ranger and choose **Pin to Toolbar**.
+
+---
+
+### Updating Ranger
+
+1. Download the new version. Replace the old folder's contents, or run `git pull` in it.
+2. Reload the extension:
+   - **Chrome:** `chrome://extensions` → click ↻ on the Ranger card.
+   - **Firefox (temporary):** `about:debugging` → **Reload** on the Ranger card.
+   - **Firefox (.xpi):** install the new `.xpi` the same way as before.
+3. If Ranger's popup shows *"Ranger's files were updated but the extension wasn't reloaded"*, click **Reload now**.
+
+The popup's ☰ menu shows the installed version.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| *Manifest file is missing or unreadable* | You selected the wrong folder. Pick the one that directly contains `manifest.json`. |
+| Popup is empty or says it can't read the page | Browser pages such as `chrome://`, `about:` and the Web Store cannot be analysed. Open a normal `http`/`https` site. |
+| Firefox: nothing is detected, cookies are empty | Allow website access (see [above](#firefox-allow-website-access)). |
+| Firefox: *This add-on could not be verified* | Normal Firefox only accepts signed add-ons. Use the [temporary add-on](#firefox-temporary-add-on) method or Developer Edition. |
+| Chrome: *This extension is not listed in the Chrome Web Store* | You installed the `.crx` on Windows or macOS. Use [Load unpacked](#chrome-load-unpacked-recommended) instead. |
+| Proxy is on but Burp sees nothing from `localhost` | Browsers bypass the proxy for `localhost`/`127.0.0.1`. Use your machine's network IP or a hostname. |
+
+### Building the packages yourself
+
 ```bash
 ./build.sh
 ```
-This creates `ranger-<version>.crx` and `ranger-<version>.xpi` in the project folder. The build needs Chrome or Chromium, `python3` and `zip`.
 
-The Chrome package is signed with a private key at `../ranger-key.pem`, which is created on the first build. Keep that key and reuse it: it fixes the extension's ID, so updates replace the installed copy. **Never commit the key.** `.gitignore` already excludes `*.pem`, `*.crx` and `*.xpi`.
+This creates `ranger-<version>.crx` and `ranger-<version>.xpi` in the project folder. It needs Chrome or Chromium, `python3` and `zip`.
 
-After updating the files, reload the extension (↻ in `chrome://extensions`, or **Reload** in `about:debugging`). If the popup shows an "update" banner, click **Reload now**.
+The Chrome package is signed with a private key at `../ranger-key.pem`, created on the first build. Keep that key and reuse it: it fixes the extension's ID, so updates replace the installed copy. **Never commit the key.** `.gitignore` already excludes `*.pem`, `*.crx` and `*.xpi`.
 
 ## Privacy
 
