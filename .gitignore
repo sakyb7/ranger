@@ -1,0 +1,8 @@
+# Built packages (attach them to a GitHub Release instead)
+*.crx
+*.xpi
+*.zip
+# Never commit the Chrome signing key
+*.pem
+.DS_Store
+node_modules/

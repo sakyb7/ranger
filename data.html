@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranger · Site Data</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+  <div class="container-md">
+    <h1 class="display-5 my-4 text-center">
+      <span style="color: #dbc048;">Site Data</span> <span class="text-light">Page</span>
+    </h1>
+    <p class="text-center text-secondary">Links and JS links collected automatically from in-scope sites while you browse. Open a site and use <b>Scan JS files</b> to find endpoints, secrets and DOM sinks in its JavaScript.</p>
+
+    <div class="bg-dark radius10 p-4 m-2">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <input id="search" class="form-control py-2 px-4 border-dark radius10 text-white flex-grow-1" style="background-color: black; max-width: 520px;" placeholder="Search sites or URLs">
+        <span class="text-secondary" id="summary"></span>
+        <div class="ms-auto">
+          <button class="btn btn-light px-4 py-2 radius10" id="exportAll"><i class="bi bi-download"></i> Export JSON</button>
+          <button class="btn btn-danger px-4 py-2 radius10" id="clearAll"><i class="bi bi-trash"></i> Clear all data</button>
+        </div>
+      </div>
+      <div class="accordion accordion-flush" id="accordionSiteData"></div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="liveToast" class="toast toast-bg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-body toast-bg" id="toastDisplay"></div>
+    </div>
+  </div>
+
+  <script src="js/dist/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/extract.js"></script>
+  <script src="js/sinkview.js"></script>
+  <script src="js/data.js"></script>
+</body>
+</html>

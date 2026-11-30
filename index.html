@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom-seaside-dark.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Ranger</title>
+</head>
+
+<body class="popup">
+
+  <!-- Header -->
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col">
+        <a class="btn btn-sm btn-dark radius10" data-bs-toggle="offcanvas" href="#offcanvasMenu" role="button" aria-controls="offcanvasMenu" title="Menu"><i class="bi bi-list"></i></a>
+      </div>
+      <div class="col text-center"><img height="32" src="img/ico/ragnerIcon64x64.png" alt="Ranger"></div>
+      <div class="col text-end">
+        <a class="btn btn-sm btn-dark radius10" href="#" id="popOut" title="Open in a full browser tab (more space)"><i class="bi bi-box-arrow-up-right"></i></a>
+        <a class="btn btn-sm btn-dark radius10" href="data.html" target="_blank" title="Saved site data"><i class="bi bi-hdd-stack"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left menu -->
+  <div class="offcanvas offcanvas-start translucent" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasMenuLabel">Ranger</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="menuList">
+        <a href="data.html" target="_blank"><i class="bi bi-hdd-stack"></i> Saved site data</a>
+        <a href="tools.html#decoder" target="_blank"><i class="bi bi-code-square"></i> Encoder / Decoder</a>
+        <a href="tools.html#deobfuscate" target="_blank"><i class="bi bi-braces"></i> JS Deobfuscator</a>
+        <a href="#" id="menuReload"><i class="bi bi-arrow-clockwise"></i> Re-analyse page</a>
+      </div>
+      <div class="small text-secondary mt-4" id="aboutBox"></div>
+    </div>
+  </div>
+
+  <!-- Outdated background banner (extension files changed but it was not reloaded) -->
+  <div class="container mt-2 d-none" id="staleBanner">
+    <div class="permBanner radius10 px-3 py-2 d-flex align-items-center">
+      <div class="flex-grow-1 font13">Ranger's files were updated but the extension wasn't reloaded, so some features won't work.</div>
+      <button class="btn btn-sm yellowBtn radius10 px-3" id="staleReload">Reload now</button>
+    </div>
+  </div>
+
+  <!-- Host permission banner (Firefox may not grant <all_urls> at install) -->
+  <div class="container mt-2 d-none" id="permBanner">
+    <div class="permBanner radius10 px-3 py-2 d-flex align-items-center">
+      <div class="flex-grow-1 font13">Site access is needed for cookies, header rules, probing and JS scanning.</div>
+      <button class="btn btn-sm yellowBtn radius10 px-3" id="permGrant">Grant</button>
+    </div>
+  </div>
+
+  <!-- Overview -->
+  <div class="container mt-2">
+    <div class="accordion accordion-flush">
+      <div class="accordion-item bg-dark radius10">
+        <h2 class="accordion-header">
+          <button class="accordion-button bg-dark text-white radius10 px-3 py-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOverview" aria-expanded="true">
+            <i class="bi bi-activity"></i>&nbsp; Overview
+          </button>
+        </h2>
+        <div id="collapseOverview" class="accordion-collapse collapse show">
+          <div class="accordion-body">
+            <div id="overview" class="text-white font14">Loading…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Control panel -->
+  <div class="container">
+    <div class="accordion accordion-flush text-center">
+      <div class="accordion-item bg-dark radius10 mt-2">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed bg-dark text-white radius10 px-3 py-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseControl" aria-expanded="false">
+            <i class="bi bi-ui-radios-grid"></i>&nbsp; Control Panel <span id="activeBadges" class="ms-2"></span>
+          </button>
+        </h2>
+        <div id="collapseControl" class="accordion-collapse collapse">
+          <div class="accordion-body">
+            <div class="row">
+              <div class="col">
+                <div class="row">
+                  <div class="col pe-0"><div class="smlBtn mb-2">
+                    <button type="button" id="scopeTile" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScope" data-bs-tooltip="tooltip" data-bs-placement="top" data-bs-title="Target scope"><img src="img/img/target.png" height="32" alt="Scope"></button>
+                  </div></div>
+                  <div class="col"><div class="smlBtn">
+                    <button type="button" id="proxyTile" data-bs-toggle="offcanvas" data-bs-target="#offcanvasProxy" data-bs-tooltip="tooltip" data-bs-placement="top" data-bs-title="Proxy (Burp)"><img src="img/img/proxy.png" width="32" alt="Proxy"></button>
+                  </div></div>
+                </div>
+                <div class="row">
+                  <div class="col pe-0"><div class="smlBtn">
+                    <button type="button" id="headersTile" data-bs-toggle="offcanvas" data-bs-target="#offcanvasHeader" data-bs-tooltip="tooltip" data-bs-placement="bottom" data-bs-title="Custom headers"><img src="img/img/heading.png" height="32" alt="Headers"></button>
+                  </div></div>
+                  <div class="col"><div class="smlBtn">
+                    <button type="button" id="uaTile" data-bs-toggle="offcanvas" data-bs-target="#offcanvasAgent" data-bs-tooltip="tooltip" data-bs-placement="bottom" data-bs-title="Custom User-Agent"><img src="img/img/spy.png" height="32" alt="User-Agent"></button>
+                  </div></div>
+                </div>
+              </div>
+              <div class="col p-0">
+                <div class="lrgBtn">
+                  <button type="button" id="cookieBtn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCookie" data-bs-tooltip="tooltip" data-bs-placement="bottom" data-bs-title="Cookie editor"><img src="img/img/cookie64x64.png" alt="Cookies"></button>
+                </div>
+              </div>
+              <div class="col">
+                <div class="row">
+                  <div class="col pe-0"><div class="smlBtn mb-2">
+                    <button type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasTabs" data-bs-tooltip="tooltip" data-bs-placement="top" data-bs-title="Open multiple tabs"><img src="img/img/external.png" height="32" alt="Tabs"></button>
+                  </div></div>
+                  <div class="col"><div class="smlBtn">
+                    <button type="button" id="deobfTile" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDeobf" data-bs-tooltip="tooltip" data-bs-placement="top" data-bs-title="JS deobfuscator"><img src="img/img/obfus.png" width="30" alt="Deobfuscate"></button>
+                  </div></div>
+                </div>
+                <div class="midBtn">
+                  <a href="tools.html" target="_blank" data-bs-tooltip="tooltip" data-bs-placement="bottom" data-bs-title="More tools"><img src="img/img/color-palette (1).png" alt=""> Tools…</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page analysis -->
+  <div class="container">
+    <div class="accordion accordion-flush">
+      <div class="accordion-item bg-dark radius10 mt-2">
+        <h2 class="accordion-header">
+          <button class="accordion-button bg-dark text-white radius10 px-3 py-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAnalysis" aria-expanded="true">
+            <i class="bi bi-pie-chart"></i>&nbsp; Page Analysis
+          </button>
+        </h2>
+        <div id="collapseAnalysis" class="accordion-collapse collapse show">
+          <div class="accordion-body">
+            <div class="tabBar" role="tablist">
+              <button class="uiBtn active" data-bs-toggle="pill" data-bs-target="#pane-links" type="button" role="tab">Links <span class="cnt" id="cnt-links"></span></button>
+              <button class="uiBtn" data-bs-toggle="pill" data-bs-target="#pane-jsLinks" type="button" role="tab">Js Links <span class="cnt" id="cnt-jsLinks"></span></button>
+              <button class="uiBtn" id="tab-js" data-bs-toggle="pill" data-bs-target="#pane-js" type="button" role="tab">Javascript <span class="cnt" id="cnt-js"></span></button>
+              <button class="uiBtn" data-bs-toggle="pill" data-bs-target="#pane-inputs" type="button" role="tab">Inputs <span class="cnt" id="cnt-inputs"></span></button>
+              <button class="uiBtn" data-bs-toggle="pill" data-bs-target="#pane-comments" type="button" role="tab">Comments <span class="cnt" id="cnt-comments"></span></button>
+            </div>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="pane-links" role="tabpanel">
+                <div class="analysis" id="links"><div class="empty">Loading…</div></div>
+              </div>
+              <div class="tab-pane fade" id="pane-jsLinks" role="tabpanel">
+                <div class="analysis" id="jsLinks"><div class="empty">Loading…</div></div>
+              </div>
+              <div class="tab-pane fade" id="pane-js" role="tabpanel">
+                <div class="analysisJS"><pre id="jsCode"><code class="javascript"></code></pre></div>
+                <div class="actionBar">
+                  <button class="btn yellowBtn btn-sm radius10 px-4" id="copyJs">Copy</button>
+                  <button class="btn btn-sm btn-secondary radius10 px-3" id="deobfBtn2">Open in deobfuscator</button>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="pane-inputs" role="tabpanel">
+                <div class="analysis" id="inputs"><div class="empty">Loading…</div></div>
+              </div>
+              <div class="tab-pane fade" id="pane-comments" role="tabpanel">
+                <div class="analysis" id="comments"><div class="empty">Loading…</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Endpoints & secrets -->
+  <div class="container mb-5">
+    <div class="accordion accordion-flush">
+      <div class="accordion-item bg-dark radius10 mt-2 mb-1">
+        <h2 class="accordion-header">
+          <button class="accordion-button bg-dark text-white radius10 px-3 py-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExtract" aria-expanded="true">
+            <i class="bi bi-list-nested"></i>&nbsp; Endpoints, Secrets &amp; DOM Sinks
+          </button>
+        </h2>
+        <div id="collapseExtract" class="accordion-collapse collapse show">
+          <div class="accordion-body">
+            <div class="tabBar" role="tablist">
+              <button class="uiBtn active" data-bs-toggle="pill" data-bs-target="#pane-endpoints" type="button" role="tab">Endpoints <span class="cnt" id="cnt-endpoints"></span></button>
+              <button class="uiBtn" data-bs-toggle="pill" data-bs-target="#pane-secrets" type="button" role="tab">Secrets <span class="cnt" id="cnt-secrets"></span></button>
+              <button class="uiBtn" data-bs-toggle="pill" data-bs-target="#pane-sinks" type="button" role="tab">DOM Sinks <span class="cnt" id="cnt-sinks"></span></button>
+              <button class="btn btn-sm btn-outline-warning radius10 float-end scanBtn" id="scanExternal" title="Download the page's external JS files and scan them too">
+                <i class="bi bi-cloud-download"></i> Scan JS files
+              </button>
+            </div>
+            <div class="small text-secondary px-2" id="scanStatus">Inline scripts only.</div>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="pane-endpoints" role="tabpanel">
+                <div class="analysis" id="endpoints"><div class="empty">Loading…</div></div>
+              </div>
+              <div class="tab-pane fade" id="pane-secrets" role="tabpanel">
+                <div class="analysis" id="secrets"><div class="empty">Loading…</div></div>
+              </div>
+              <div class="tab-pane fade" id="pane-sinks" role="tabpanel">
+                <div class="analysis" id="sinks"><div class="empty">Loading…</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Off-canvas panels ===================== -->
+
+  <!-- Scope -->
+  <div class="offcanvas offcanvas-bottom translucent canvas-height" tabindex="-1" id="offcanvasScope" aria-labelledby="scopeLabel">
+    <div class="offcanvas-header pb-1">
+      <h5 class="offcanvas-title" id="scopeLabel">Target Scope</h5>
+      <div class="form-check form-switch ms-auto me-3 mb-0 font13" title="Store links / JS links of in-scope sites as you browse">
+        <input class="form-check-input" type="checkbox" role="switch" id="autoCollect">
+        <label class="form-check-label" for="autoCollect">Auto-collect</label>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body small">
+      <div class="input-group mb-2">
+        <input type="text" id="scopeInput" class="form-control bg-dark border-secondary text-white pillLeft" placeholder="example.com or *.example.com">
+        <button id="scopeAdd" class="btn yellowBtn pillRight" type="button" title="Add"><i class="bi bi-plus-lg"></i></button>
+      </div>
+      <div class="pb-2 text-center">
+        <button id="scopeCurrent" class="btn btn-sm btn-light px-3 radius10">Use current domain</button>
+        <button id="scopeClear" class="btn btn-sm btn-danger mx-1 px-3 radius10">Clear scope</button>
+      </div>
+      <div class="text-secondary font12 mb-2">A domain also matches its subdomains. Scope is used by auto-collect and by the "scope only" options for proxy, headers and User-Agent.</div>
+      <div class="radius10 p-2 text-center" id="scopeList"></div>
+    </div>
+  </div>
+
+  <!-- Proxy -->
+  <div class="offcanvas offcanvas-bottom translucent canvas-height-lg" tabindex="-1" id="offcanvasProxy" aria-labelledby="proxyLabel">
+    <div class="offcanvas-header pb-1">
+      <h5 class="offcanvas-title" id="proxyLabel">Proxy</h5>
+      <div class="form-check form-switch ms-auto me-3 mb-0 font13">
+        <input class="form-check-input" type="checkbox" role="switch" id="proxyEnabled">
+        <label class="form-check-label" for="proxyEnabled">Enabled</label>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body small">
+      <div class="row g-2 mb-2">
+        <div class="col-3">
+          <select id="proxyScheme" class="form-select form-select-sm bg-dark border-secondary text-white">
+            <option value="http">HTTP</option>
+            <option value="https">HTTPS</option>
+            <option value="socks5">SOCKS5</option>
+            <option value="socks4">SOCKS4</option>
+          </select>
+        </div>
+        <div class="col-6"><input id="proxyHost" class="form-control form-control-sm bg-dark border-secondary text-white" placeholder="127.0.0.1"></div>
+        <div class="col-3"><input id="proxyPort" type="number" min="1" max="65535" class="form-control form-control-sm bg-dark border-secondary text-white" placeholder="8080"></div>
+      </div>
+      <div class="mb-2">
+        <select id="proxyMode" class="form-select form-select-sm bg-dark border-secondary text-white">
+          <option value="all">Proxy all traffic</option>
+          <option value="scope">Proxy only in-scope domains</option>
+        </select>
+      </div>
+      <input id="proxyBypass" class="form-control form-control-sm bg-dark border-secondary text-white mb-2" placeholder="Bypass list, e.g. *.google.com, localhost">
+      <div class="text-center mb-2">
+        <button class="btn btn-sm btn-light radius10 px-3" id="proxyBurp">Burp preset (127.0.0.1:8080)</button>
+        <button class="btn btn-sm yellowBtn radius10 px-4" id="proxySave">Save</button>
+      </div>
+      <div class="font12" id="proxyStatus"></div>
+      <div class="text-secondary font11 mt-1">Browsers never proxy localhost / 127.0.0.1 by default. Chrome: add <code>&lt;-loopback&gt;</code> to the bypass list. Firefox: set <code>network.proxy.allow_hijacking_localhost</code> in about:config.</div>
+    </div>
+  </div>
+
+  <!-- JS Deobfuscator -->
+  <div class="offcanvas offcanvas-bottom translucent canvas-height-lg" tabindex="-1" id="offcanvasDeobf" aria-labelledby="deobfLabel">
+    <div class="offcanvas-header pb-1">
+      <h5 class="offcanvas-title" id="deobfLabel">JS Deobfuscator</h5>
+      <div class="form-check form-switch ms-auto me-3 mb-0 font13" title="Deobfuscate .js files automatically when they are opened in a tab">
+        <input class="form-check-input" type="checkbox" role="switch" id="deobfEnabled">
+        <label class="form-check-label" for="deobfEnabled">Enabled</label>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body small">
+      <div class="deobfInfo radius10 p-3 mb-3">
+        <div class="fw-semibold mb-1"><i class="bi bi-magic"></i> Auto-deobfuscate JS files</div>
+        <div class="text-secondary font12">When enabled, any <code>.js</code> file you open in a tab is unminified, unpacked, has its <code>\x</code> / <code>\u</code> escapes and <code>atob("…")</code> strings decoded, and is syntax highlighted. A bar on top lets you switch back to the original. Normal pages are never changed.</div>
+      </div>
+      <div class="text-center mb-2">
+        <button class="btn btn-sm btn-light radius10 px-3" id="deobfNow">Deobfuscate this tab now</button>
+        <button class="btn btn-sm yellowBtn radius10 px-3" id="deobfOpenTool">Open page JS in deobfuscator</button>
+      </div>
+      <div class="font12 text-center" id="deobfStatus"></div>
+    </div>
+  </div>
+
+  <!-- Headers -->
+  <div class="offcanvas offcanvas-bottom translucent canvas-height-lg" tabindex="-1" id="offcanvasHeader" aria-labelledby="headerLabel">
+    <div class="offcanvas-header pb-1">
+      <h5 class="offcanvas-title" id="headerLabel">Custom Request Headers</h5>
+      <div class="form-check form-switch ms-auto me-3 mb-0 font13">
+        <input class="form-check-input" type="checkbox" role="switch" id="headersEnabled">
+        <label class="form-check-label" for="headersEnabled">Enabled</label>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body small">
+      <textarea id="headersList" class="form-control bg-dark border-secondary text-white radius10 mono" rows="5" placeholder="X-Bug-Bounty: myhandle&#10;X-Forwarded-For: 127.0.0.1&#10;Referer:   (empty value removes the header)"></textarea>
+      <div class="d-flex align-items-center mt-2">
+        <div class="form-check mb-0">
+          <input class="form-check-input" type="checkbox" id="headersScope">
+          <label class="form-check-label" for="headersScope">Only in-scope domains</label>
+        </div>
+        <button class="btn btn-sm yellowBtn radius10 px-4 ms-auto" id="headersSave">Save</button>
+      </div>
+      <div class="font12 mt-2" id="headersStatus"></div>
+    </div>
+  </div>
+
+  <!-- User-Agent -->
+  <div class="offcanvas offcanvas-bottom translucent canvas-height-lg" tabindex="-1" id="offcanvasAgent" aria-labelledby="agentLabel">
+    <div class="offcanvas-header pb-1">
+      <h5 class="offcanvas-title" id="agentLabel">User-Agent</h5>
+      <div class="form-check form-switch ms-auto me-3 mb-0 font13">
+        <input class="form-check-input" type="checkbox" role="switch" id="uaEnabled">
+        <label class="form-check-label" for="uaEnabled">Enabled</label>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body small">
+      <select id="uaPreset" class="form-select form-select-sm bg-dark border-secondary text-white mb-2"></select>
+      <textarea id="uaValue" class="form-control bg-dark border-secondary text-white radius10 mono" rows="3" placeholder="Custom User-Agent string"></textarea>
+      <div class="d-flex align-items-center mt-2">
+        <div class="form-check mb-0">
+          <input class="form-check-input" type="checkbox" id="uaScope">
+          <label class="form-check-label" for="uaScope">Only in-scope domains</label>
+        </div>
+        <button class="btn btn-sm yellowBtn radius10 px-4 ms-auto" id="uaSave">Save</button>
+      </div>
+      <div class="text-secondary font12 mt-2">Changes the User-Agent request header. <code>navigator.userAgent</code> in page scripts is not changed.</div>
+      <div class="font12 mt-1" id="uaStatus"></div>
+    </div>
+  </div>
+
+  <!-- Multi tab opener -->
+  <div class="offcanvas offcanvas-bottom translucent canvas-height-lg" tabindex="-1" id="offcanvasTabs" aria-labelledby="tabsLabel">
+    <div class="offcanvas-header pb-1">
+      <h5 class="offcanvas-title" id="tabsLabel">Open Multiple Tabs</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body small">
+      <textarea id="tabsList" class="form-control bg-dark border-secondary text-white radius10 mono" rows="6" placeholder="One URL per line (https:// is added when missing)"></textarea>
+      <div class="delayRow mt-2">
+        <label for="tabsDelay" class="font12 text-nowrap mb-0">Delay between tabs</label>
+        <input type="range" class="form-range flex-grow-1" id="tabsDelay" min="0" max="3000" step="100" value="0">
+        <span class="delayValue mono" id="tabsDelayValue">0 ms</span>
+      </div>
+      <div class="text-center mt-2">
+        <button class="btn btn-sm btn-light radius10 px-3" id="tabsFromPage">Use page links</button>
+        <button class="btn btn-sm yellowBtn radius10 px-4" id="tabsOpen">Open</button>
+        <button class="btn btn-sm btn-danger radius10 px-4 d-none" id="tabsStop">Stop</button>
+      </div>
+      <div class="font12 mt-2 text-center" id="tabsStatus"></div>
+    </div>
+  </div>
+
+  <!-- Cookie editor -->
+  <div class="offcanvas offcanvas-bottom translucent canvas-height-xl" tabindex="-1" id="offcanvasCookie" aria-labelledby="cookieLabel">
+    <div class="offcanvas-header pb-1">
+      <h5 class="offcanvas-title" id="cookieLabel">Cookie Editor <span class="cnt" id="cnt-cookies"></span></h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body small pt-1">
+      <div class="d-flex flex-wrap gap-1 mb-2">
+        <button class="btn btn-sm yellowBtn radius10 px-3" id="cookieNew"><i class="bi bi-plus-lg"></i> New</button>
+        <button class="btn btn-sm btn-light radius10 px-3" id="cookieCopyHeader" title="Copy as Cookie: header">Copy header</button>
+        <button class="btn btn-sm btn-light radius10 px-3" id="cookieExport">Export JSON</button>
+        <button class="btn btn-sm btn-light radius10 px-3" id="cookieImport">Import JSON</button>
+        <button class="btn btn-sm btn-danger radius10 px-3 ms-auto" id="cookieDeleteAll">Delete all</button>
+      </div>
+      <div id="cookieImportBox" class="d-none mb-2">
+        <textarea id="cookieImportText" class="form-control bg-dark border-secondary text-white radius10 mono" rows="4" placeholder='[{"name":"a","value":"b","path":"/"}]'></textarea>
+        <div class="text-end mt-1"><button class="btn btn-sm yellowBtn radius10 px-3" id="cookieImportApply">Import</button></div>
+      </div>
+
+      <form id="cookieForm" class="cookieForm radius10 p-2 mb-2 d-none" autocomplete="off">
+        <div class="row g-1">
+          <div class="col-5"><input id="ckName" class="form-control form-control-sm" placeholder="Name" required></div>
+          <div class="col-7"><input id="ckDomain" class="form-control form-control-sm" placeholder="Domain (empty = host-only)"></div>
+          <div class="col-12"><textarea id="ckValue" class="form-control form-control-sm mono" rows="2" placeholder="Value"></textarea></div>
+          <div class="col-4"><input id="ckPath" class="form-control form-control-sm" placeholder="Path" value="/"></div>
+          <div class="col-4">
+            <select id="ckSameSite" class="form-select form-select-sm">
+              <option value="">SameSite: default</option>
+              <option value="no_restriction">None</option>
+              <option value="lax">Lax</option>
+              <option value="strict">Strict</option>
+            </select>
+          </div>
+          <div class="col-4"><input id="ckExpires" type="datetime-local" class="form-control form-control-sm" title="Expiry (empty = session cookie)"></div>
+          <div class="col-12 d-flex align-items-center gap-3 font12">
+            <label><input type="checkbox" id="ckSecure"> Secure</label>
+            <label><input type="checkbox" id="ckHttpOnly"> HttpOnly</label>
+            <div class="ms-auto">
+              <button type="button" class="btn btn-sm btn-secondary radius10 px-3" id="ckCancel">Cancel</button>
+              <button type="submit" class="btn btn-sm yellowBtn radius10 px-3">Save</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <input id="cookieFilter" class="form-control form-control-sm bg-dark border-secondary text-white radius10 mb-2" placeholder="Filter cookies">
+      <div id="cookieList" class="cookieList"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="liveToast" class="toast toast-bg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-body toast-bg" id="toastDisplay"></div>
+    </div>
+  </div>
+
+  <div class="popupFooter"><div class="font14 text-light px-4 translucent-footer">Made with <i class="bi bi-suit-heart"></i> By hacker</div></div>
+
+  <script src="js/dist/bootstrap.bundle.min.js"></script>
+  <script src="js/dist/beautify.min.js"></script>
+  <script src="js/dist/highlight.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/extract.js"></script>
+  <script src="js/favhash.js"></script>
+  <script src="js/sinkview.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* Ranger in-tab JS viewer (only injected into raw .js documents) */
+html.ranger-jsview, html.ranger-jsview body {
+  background: #101112 !important;
+  color: #e6e6e6 !important;
+  margin: 0 !important;
+}
+html.ranger-jsview body > pre {
+  margin: 0;
+  padding: 12px 16px;
+  font: 13px/1.5 SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+.ranger-jsout {
+  margin: 0;
+  padding: 12px 16px;
+  white-space: pre;
+  overflow-x: auto;
+  font: 13px/1.5 SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+.ranger-jsout code {
+  font: inherit;
+  background: transparent !important;
+  padding: 0 !important;
+}
+.ranger-jsbar {
+  position: sticky;
+  top: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: #212529;
+  border-bottom: 2px solid #dbc048;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+}
+.ranger-jsbar-title { font-weight: 700; color: #dbc048; }
+.ranger-jsbar-status { flex: 1; color: #aab; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ranger-jsbar-btn {
+  background: #e4c53a;
+  color: #000;
+  border: 0;
+  border-radius: 14px;
+  padding: 3px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.ranger-jsbar-btn:hover { background: #f5dc6f; }
+.ranger-jsbar-btn:disabled { opacity: .5; cursor: default; }

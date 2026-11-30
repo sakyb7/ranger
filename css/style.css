@@ -1,0 +1,695 @@
+body{
+	padding: 15px;
+	background-color: #000;
+	color: #fff;
+}
+body.popup{
+	width: 500px;
+	height: 600px;
+	padding-bottom: 30px;
+}
+body.page{
+	min-height: 100vh;
+}
+a{
+	text-decoration: none;
+	color: #ccc;
+}
+
+a:hover{
+	color:#fff
+}
+.translucent{
+	background: rgba(98, 105, 121, 0.2) !important;
+	backdrop-filter: blur(20px) !important;
+	color: #fff !important;
+	--bs-offcanvas-width:350px;
+}
+.gradientGrey{
+	background-image: linear-gradient(rgba(33, 37, 41, 0.00), #101112);
+}
+/* width */
+::-webkit-scrollbar {
+	width: 7px;
+	height: 0px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+	background: #000000; 
+	border-radius: 20px;
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+	background: #3e454d; 
+	border-radius: 20px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+	background: #555; 
+  }
+
+.translucent-footer{
+	background-color: rgba(0, 0, 0, 0.35);
+	box-shadow: 0 -7px 10px -7px rgba(0, 0, 0, 1);
+	backdrop-filter: blur(10px) !important;
+
+	/* background-image: linear-gradient(rgba(41, 44, 53, 0.7), rgb(37, 41, 49)); */
+	color: #fff !important;
+}
+
+.canvas-height{
+
+	--bs-offcanvas-height:300px !important;
+}
+
+.radius10{
+	border-radius: 20px !important;
+}
+
+.pad075{
+	padding: 0.75rem !important;
+}
+
+.font14{
+	font-size: 14px !important;
+}
+.slimfont{
+	font-weight: normal;
+}
+
+.favicon input{
+	background-color: #3e454d;
+	font-size: 13px !important;
+	color: #ddd ;
+	padding: 0px 6px !important;
+	height: 28px !important;
+	text-overflow: ellipsis;
+	width: 50px !important;
+	border-radius: 0;
+	border-top-right-radius: 0.75rem !important;
+	border-bottom-right-radius: 0.75rem !important;
+	border: none;
+
+}
+.favicon button{
+	border-radius: 0 !important;
+	border-top-left-radius: 0.75rem !important;
+	border-bottom-left-radius: 0.75rem !important;
+	border: none;
+	background-color: #3e454d;
+	height: 28px !important;
+	font-size: 10px !important;
+}
+.favicon{
+	margin-left: -5px;
+}
+
+.hiddenDir a{
+	color: #fff;
+	background-color: #3e454d;
+	padding:  4px 9px 6px 10px;
+	border-radius: 10px;
+	font-size: 13px;
+}
+.hiddenDir{
+	margin-top:0px;
+	margin-bottom: 3px;
+}
+
+.midBtn{
+	color: white;
+	align-items:center;
+	justify-content:center;
+}
+
+.midBtn a {
+	font-size: 14px;
+	color: white;
+	border: none;
+	font-weight:300;
+	background-color: #3e454d;
+	border-radius: 20px;	
+	display:block;
+	height: 100%;
+	width: 100%;
+	text-align: center;
+	padding: 12px 0 ;
+}
+
+
+.midBtn img {
+margin-top : -3px;
+margin-right: 3px;
+	
+}
+
+.accordion-color{
+	background-color: #3e454d;
+	color: #ffffff;
+	border: none;
+	font-size: 16px !important; 
+}
+
+
+.smlBtn button {
+	color: white;
+	font-weight:300;
+	background-color: #3e454d;
+	border-radius: 20px;	
+	display:block;
+	height: 100%;
+	width: 100%;
+	border:none;
+	text-align: center;
+	padding: 8px 0;
+}
+
+.lrgBtn button {
+	color: white;
+	font-weight:300;
+	background-color: #3e454d;
+	border-radius: 20px;	
+	display:block;
+	height: 105px;
+	width: 100%;
+	border: none;
+	text-align: center;
+}
+
+.smlBtn  button:hover, .lrgBtn button:hover, .midBtn a:hover{
+	background-color: #4a525a;
+}
+
+.smlBtn  button:active, .lrgBtn  button:active, .midBtn a:active{
+	background-color: #31373f;
+}
+
+.yellowBtn{
+	background-color: #e4c53a;
+	border: none;
+}
+
+
+.yellowBtn:hover {
+	background-color: #f5dc6f !important;
+	color: #000;
+}
+
+.yellowBtn:active {
+	background-color: #b49d33 !important;
+}
+
+.toast-bg{
+	background-color: #e4623a !important;
+	color: white;
+	border-radius: 10px;
+	
+}
+
+.accordion{
+    --bs-accordion-active-color: none !important; 
+    --bs-accordion-active-bg: none !important;
+	--bs-accordion-btn-icon-width: .65rem;
+	--bs-accordion-btn-icon: url("../img/img/down-arrow.png");
+	--bs-accordion-btn-active-icon:url("../img/img/up-arrow.png");
+}
+
+.accordion-button{
+	font-size: 12px;
+	box-shadow:none ;
+
+	border: none;
+}
+
+.accordion-button:focus{
+	border: none;
+	box-shadow:none;
+}
+
+.accordion-button:not(.collapsed){
+	box-shadow:none !important;
+	border: none;
+}
+
+.accordion-body {
+	padding: 0px 12px 12px 12px;
+}
+
+.uiBtn {
+	margin-right: 5px;
+	font-size: 12px;
+	border-radius: 0;
+	color: white;
+	background-color: transparent;
+	border: none;
+	display: inline-block;
+
+	border-radius: 20px;
+
+}
+.uiBtn.active{
+	border-radius: 0;
+	background-color: transparent;
+	border-bottom: 3px solid #dbc048;
+}
+
+.tab-pane{
+	color: white;
+	font-size: 14px;
+}
+
+.nav {display: block;}
+
+
+.form-check-input:checked {
+    background-color: #09b3f1;
+    border-color: rgb(255, 255, 255);
+	box-shadow:0;
+}
+
+.analysis {
+	color: #fff;
+	height: 255px;
+	/*position: relative;*/
+	/* overflow: hidden; */
+	overflow-y: scroll;
+	padding: 5px 10px;
+	background-color: #101112;
+	padding-bottom: 0;
+	border-radius: 20px;
+}
+
+.analysisJS {
+	background-color: #101112;
+	color: #fff;
+	height: 255px;
+	/*position: relative;*/
+	overflow: scroll;
+	padding: 0 10px;
+	border-radius: 20px;
+
+}
+
+
+
+.analysis button {
+	font-size:10px;
+	padding: 2px 5px;
+
+	margin-bottom: 3px;
+	margin-right: 3px;
+}
+
+.analysis a:hover {
+	color: #fff;
+	border-bottom: 1px solid #2a2e32;
+}
+.analysis a:active {
+	color: #ccc;
+}
+
+.lnk{
+	border-bottom: 1px solid #2a2e32;
+	border-radius: 20px;
+	white-space: nowrap;
+    overflow-x: scroll;
+    overflow-y: hidden;
+	
+}
+.lnk a:link {
+	color: #ddd;
+	padding: 2px 5px !important;
+	text-decoration: none !important;
+
+}
+
+.analysisJS pre{
+	margin: 0;
+	padding: 8px 0;
+	font-size: 12px;
+	white-space: pre;
+}
+
+.dataTextarea {
+	background-color: rgb(33,37,41);
+	color: #fff;
+	height: 255px;
+	width: 100%;
+	/*position: relative;*/
+	overflow: scroll;
+	border-radius: 20px;
+	padding: 10px;
+	margin-bottom: 10px;
+	font-size: 12px;
+	border: 5px solid  rgb(33,37,41);
+}
+
+/* ---------- Ranger v0.2 additions ---------- */
+.font11{ font-size: 11px !important; }
+.font12{ font-size: 12px !important; }
+.font13{ font-size: 13px !important; }
+.mono{ font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; }
+
+.empty{ color: #8a929b; padding: 10px 4px; font-size: 13px; }
+
+.tabBar{
+	border-bottom: 1px solid #31373f;
+	margin-bottom: 6px;
+	white-space: nowrap;
+}
+.tabBar .uiBtn{ padding: 6px 6px; }
+.cnt{
+	display: inline-block;
+	min-width: 16px;
+	font-size: 10px;
+	color: #000;
+	background: #dbc048;
+	border-radius: 8px;
+	padding: 0 4px;
+	vertical-align: 1px;
+}
+.cnt:empty{ display: none; }
+.scanBtn{ font-size: 11px; padding: 2px 8px; margin-top: 3px; }
+.activeBadge{ background: #2f9e57; font-size: 10px; margin-left: 3px; }
+
+.listFilter{
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	margin: 4px 0 6px;
+	background-color: #1c1f22 !important;
+	border: 1px solid #31373f !important;
+	color: #fff !important;
+	border-radius: 12px;
+	font-size: 12px;
+}
+.lnk{ font-size: 12.5px; }
+.lnk.ext a:link, .lnk.ext a:visited{ color: #9ab8d8; }
+.lnk.txt{
+	white-space: pre-wrap;
+	word-break: break-all;
+	overflow-x: hidden;
+	padding: 3px 5px;
+	border-radius: 6px;
+}
+.hiddenInput{ background: rgba(219, 192, 72, 0.08); }
+.inputRow code{ color: #f5dc6f; word-break: break-all; }
+.srcTag{
+	font-size: 10px;
+	color: #8a929b;
+	margin-left: 6px;
+	border: 1px solid #31373f;
+	border-radius: 8px;
+	padding: 0 5px;
+}
+
+.actionBar{ text-align: center; padding-top: 6px; }
+
+.secret{
+	border-left: 3px solid #6c757d;
+	background: #1a1d20;
+	border-radius: 8px;
+	padding: 6px 8px;
+	margin: 6px 0;
+	font-size: 12.5px;
+}
+.secret.sev-high{ border-left-color: #e4623a; }
+.secret.sev-medium{ border-left-color: #dbc048; }
+.secret.sev-info{ border-left-color: #4aa3df; }
+.sevBadge{ background: #3e454d; text-transform: uppercase; font-size: 9px; }
+.sev-high .sevBadge{ background: #e4623a; }
+.sev-medium .sevBadge{ background: #b49d33; }
+.sev-info .sevBadge{ background: #2f6f9e; }
+.secretVal{ word-break: break-all; color: #f5dc6f; }
+
+.hiddenDir{ display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.hiddenDir a{ padding: 2px 9px 3px; font-size: 12px; }
+.hiddenDir a.hit{ background-color: #2f9e57; }
+.hiddenDir a.miss{ opacity: 0.55; }
+.hiddenDir .st{ font-size: 10px; opacity: 0.85; }
+.probeBtn{ font-size: 11px; padding: 1px 8px; }
+
+.permBanner{ background: #4a3b10; color: #fff; }
+
+.menuList a{
+	display: block;
+	padding: 10px 12px;
+	border-radius: 12px;
+	color: #fff;
+}
+.menuList a:hover{ background: rgba(255, 255, 255, 0.08); }
+
+.canvas-height-lg{ --bs-offcanvas-height: 390px !important; }
+.canvas-height-xl{ --bs-offcanvas-height: 560px !important; }
+.offcanvas .form-control::placeholder{ color: #8a929b; }
+.pillLeft{ border-radius: 20px 0 0 20px !important; }
+.pillRight{ border-radius: 0 20px 20px 0 !important; }
+.scopePillL{ border-radius: 1rem 0 0 1rem !important; padding-right: 3px; }
+.scopePillR{ border-radius: 0 1rem 1rem 0 !important; padding-left: 2px; }
+
+.cookieForm{ background: rgba(0, 0, 0, 0.45); }
+.cookieForm .form-control, .cookieForm .form-select{
+	background-color: #1c1f22;
+	border-color: #3e454d;
+	color: #fff;
+}
+.cookieList{ max-height: 330px; overflow-y: auto; }
+.cookieRow{
+	background: rgba(0, 0, 0, 0.35);
+	border-radius: 10px;
+	padding: 6px 10px;
+	margin-bottom: 5px;
+}
+.cookieVal{
+	color: #f5dc6f;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.toolArea{
+	background-color: #101112 !important;
+	color: #fff !important;
+	border: 1px solid #31373f !important;
+	border-radius: 14px;
+}
+.toolPre{
+	background: #101112;
+	max-height: 60vh;
+	min-height: 120px;
+	overflow: auto;
+	padding: 10px 14px;
+	font-size: 12.5px;
+}
+.page .uiBtn.fs-6{ padding: 8px 14px; }
+
+/* JS deobfuscator panel */
+.deobfInfo{ background: rgba(0, 0, 0, 0.35); }
+.deobfInfo code{ font-size: 11px; }
+
+/* Bigger on/off switches in panel headers (scope, proxy, headers, UA, deobfuscator) */
+.offcanvas-header .form-switch{
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-left: 0;
+	font-size: 14px !important;
+}
+.offcanvas-header .form-switch .form-check-input{
+	width: 3em;
+	height: 1.6em;
+	margin: 0;
+	float: none;
+	cursor: pointer;
+}
+.offcanvas-header .form-switch .form-check-label{
+	cursor: pointer;
+	line-height: 1.6em;
+}
+
+/* Control-panel tile of a feature that is switched on */
+.smlBtn button.tileOn, .lrgBtn button.tileOn{
+	box-shadow: inset 0 0 0 2px #2f9e57;
+}
+
+/* Favicon hash */
+.favHashBtn{ font-size: 11px; padding: 0 8px; white-space: nowrap; }
+.favHashRow{
+	background: rgba(0, 0, 0, 0.35);
+	border-radius: 10px;
+	padding: 5px 10px;
+	margin-top: 6px;
+}
+.favHashRow.miss{ color: #8a929b; }
+.favHash{ color: #f5dc6f; font-size: 13px; }
+.favHashRow .btn-sm{ font-size: 11px; }
+
+/* Favicon URL field + hash button in overview */
+.favRow{ display: flex; align-items: center; gap: 6px; }
+.favRow .favicon{ margin-left: 0; flex: 1 1 auto; min-width: 0; }
+.favRow .favicon input{ width: auto !important; min-width: 0; flex: 1 1 auto; }
+.favRow .favicon button{ font-size: 12px !important; padding: 0 8px; }
+.favRow .favHashBtn{ height: 28px; flex-shrink: 0; }
+
+/* Multi-tab opener delay slider */
+.delayRow{ display: flex; align-items: center; gap: 10px; }
+.delayRow .form-range{ min-width: 0; }
+.delayValue{
+	min-width: 58px;
+	text-align: right;
+	color: #f5dc6f;
+	font-size: 12px;
+}
+
+/* DOM sinks */
+.sinkHead{ display: flex; align-items: center; flex-wrap: wrap; padding: 4px 0; color: #ddd; }
+.sinkTitle{ font-size: 12.5px; word-break: break-word; }
+.sinkSnippet{
+	color: #e6e6e6;
+	background: #0b0c0d;
+	border-radius: 6px;
+	padding: 4px 6px;
+	margin: 4px 0 2px;
+	white-space: pre-wrap;
+	word-break: break-all;
+	max-height: 90px;
+	overflow: hidden;
+}
+
+/* DOM sinks: simplified view */
+.sinkSummary{
+	display: flex; align-items: center; gap: 6px;
+	font-size: 13px; font-weight: 600;
+	padding: 6px 8px; margin: 4px 0 6px;
+	border-radius: 10px;
+}
+.sinkSummary.bad{ background: rgba(228, 98, 58, 0.15); color: #ffb49c; }
+.sinkSummary.ok{ background: rgba(47, 158, 87, 0.15); color: #9be0b4; }
+.sinkInfo{ color: #8a929b; cursor: help; font-weight: normal; }
+.sinkSection{
+	display: block; width: 100%; text-align: left;
+	font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+	color: #8a929b; margin: 8px 0 4px;
+	background: none; border: 0; padding: 0;
+}
+.sinkToggle:hover{ color: #ddd; }
+.sinkItem{
+	border-left: 3px solid #6c757d;
+	background: #1a1d20;
+	border-radius: 8px;
+	padding: 6px 8px;
+	margin: 5px 0;
+}
+.sinkItem.sev-high{ border-left-color: #e4623a; }
+.sinkItem.sev-medium{ border-left-color: #dbc048; }
+.sinkItem.sev-info{ border-left-color: #4aa3df; }
+.sinkText{ font-size: 13px; font-weight: 600; color: #fff; }
+.sinkTimes{ color: #8a929b; font-weight: normal; }
+.sinkCode{
+	color: #f5dc6f; background: #0b0c0d;
+	border-radius: 6px; padding: 3px 6px; margin: 4px 0 3px;
+	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sinkMeta{ display: flex; align-items: center; font-size: 11px; color: #8a929b; min-width: 0; }
+.sinkWhy{ color: #6c757d; }
+
+/* DOM sinks: compact layout (overrides the earlier sink styles) */
+#sinks{ padding: 6px 8px; }
+#scanStatus{ font-size: 11px !important; padding: 2px 6px 4px !important; }
+.sinkSummary{
+	font-size: 12.5px;
+	padding: 5px 6px 5px 10px;
+	margin: 2px 0 4px;
+	position: sticky;
+	top: 0;
+	z-index: 2;
+}
+.sinkSummary.bad{ background: #3a2219; }
+.sinkSummary.ok{ background: #1b3224; }
+.sinkHint{ font-size: 11px; color: #8a929b; margin: 0 2px 4px; }
+.sinkSection{ font-size: 10px; margin: 6px 2px 3px; }
+.sinkItem{ padding: 5px 6px 5px 8px; margin: 4px 0; border-radius: 6px; }
+.sinkTop{ display: flex; align-items: flex-start; gap: 2px; }
+.sinkText{ flex: 1; font-size: 12px; line-height: 1.35; }
+.sinkBtn{
+	flex-shrink: 0;
+	background: none;
+	border: 0;
+	color: #8a929b;
+	font-size: 12px;
+	padding: 0 4px;
+	line-height: 1.35;
+	border-radius: 4px;
+}
+.sinkBtn:hover{ color: #fff; background: rgba(255, 255, 255, 0.08); }
+.sinkCode{ font-size: 11px; padding: 2px 6px; margin: 3px 0 2px; }
+.sinkMeta{ display: block; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sinkMeta a, .sinkMeta span{ color: #8a929b; }
+.sinkMeta .sinkWhy{ color: #6c757d; }
+
+/* Footer flows after the content (it used to be pinned and covered results) */
+.popupFooter{ margin: 12px -15px -15px; }
+body.popup{ padding-bottom: 15px; }
+
+/* Show findings in full: wrap instead of cutting text off with "…" */
+.sinkCode{
+	white-space: pre-wrap;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+	text-overflow: clip;
+	max-height: 4.6em;      /* about 3 lines; hover shows more context */
+	overflow-y: auto;
+}
+.sinkMeta{
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	word-break: break-word;
+	line-height: 1.4;
+}
+.sinkText{ word-break: break-word; overflow-wrap: anywhere; }
+#sinks, #secrets, #endpoints{ overflow-x: hidden; }
+
+/* Pop-out mode: full browser tab */
+body.popup.poppedOut{
+	width: auto;
+	max-width: 980px;
+	height: auto;
+	margin: 0 auto;
+}
+body.poppedOut .analysis, body.poppedOut .analysisJS{ height: 60vh; }
+
+/* ---- Firefox: dark, thin scrollbars (the ::-webkit-scrollbar rules only apply to Chrome) ---- */
+:root{ color-scheme: dark; }
+*{ scrollbar-width: thin; scrollbar-color: #3e454d transparent; }
+/* One scrollbar per list, not one per link row */
+.lnk{ overflow-x: auto; scrollbar-width: none; }
+.lnk::-webkit-scrollbar{ display: none; }
+.analysis{ overflow-y: auto; }
+.analysisJS{ overflow: auto; }
+/* Tab rows scroll sideways instead of widening the page in narrow windows */
+.tabBar{ overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.tabBar::-webkit-scrollbar{ display: none; }
+
+/* Site Data: JS scan section */
+.scanBox{
+	background: rgba(0, 0, 0, 0.35);
+	border-radius: 14px;
+	padding: 12px 14px;
+	text-align: left;
+}
+.scanHead{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+.scanProgress:empty{ display: none; }
+.scanTabs{ margin-top: 4px; }
+.scanActions{ display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.scanList{
+	max-height: 420px;
+	overflow-y: auto;
+	background: #101112;
+	border-radius: 12px;
+	padding: 6px 10px;
+}
+.scanList .lnk{ white-space: nowrap; }

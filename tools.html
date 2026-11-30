@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranger · Tools</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom-seaside-dark.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+  <div class="container-lg">
+    <h1 class="display-5 my-4 text-center"><span style="color: #dbc048;">Ranger</span> <span class="text-light">Tools</span></h1>
+
+    <div class="tabBar mb-3 text-center" role="tablist">
+      <button class="uiBtn fs-6 active" id="tab-decoder" data-bs-toggle="pill" data-bs-target="#pane-decoder" type="button" role="tab">Encoder / Decoder</button>
+      <button class="uiBtn fs-6" id="tab-deobfuscate" data-bs-toggle="pill" data-bs-target="#pane-deobfuscate" type="button" role="tab">JS Deobfuscator</button>
+      <button class="uiBtn fs-6" id="tab-favicon" data-bs-toggle="pill" data-bs-target="#pane-favicon" type="button" role="tab">Favicon Hash</button>
+    </div>
+
+    <div class="tab-content">
+      <!-- Encoder / decoder -->
+      <div class="tab-pane fade show active" id="pane-decoder" role="tabpanel">
+        <div class="bg-dark radius10 p-4">
+          <textarea id="decIn" class="form-control toolArea mono" rows="8" placeholder="Input"></textarea>
+          <div class="my-3 d-flex flex-wrap gap-2 justify-content-center" id="decButtons"></div>
+          <textarea id="decOut" class="form-control toolArea mono" rows="10" placeholder="Output" readonly></textarea>
+          <div class="text-center mt-3">
+            <button class="btn btn-light radius10 px-4" id="decSwap"><i class="bi bi-arrow-up"></i> Output to input</button>
+            <button class="btn yellowBtn radius10 px-4" id="decCopy">Copy output</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deobfuscator -->
+      <div class="tab-pane fade" id="pane-deobfuscate" role="tabpanel">
+        <div class="bg-dark radius10 p-4">
+          <div class="small text-secondary mb-2" id="deobfSource"></div>
+          <textarea id="jsIn" class="form-control toolArea mono" rows="10" placeholder="Paste obfuscated / minified JavaScript"></textarea>
+          <div class="my-3 d-flex flex-wrap gap-2 justify-content-center">
+            <button class="btn yellowBtn radius10 px-4" id="jsAuto">Auto deobfuscate</button>
+            <button class="btn btn-light radius10 px-3" id="jsBeautify">Beautify</button>
+            <button class="btn btn-light radius10 px-3" id="jsUnpack">Unpack eval(p,a,c,k,e,d)</button>
+            <button class="btn btn-light radius10 px-3" id="jsUnescape">Unescape \x / \u</button>
+            <button class="btn btn-light radius10 px-3" id="jsAtob">Decode atob("…")</button>
+            <button class="btn btn-light radius10 px-3" id="jsConcat">Join 'a'+'b'</button>
+            <button class="btn btn-light radius10 px-3" id="jsHex">0x… to decimal</button>
+            <button class="btn btn-outline-warning radius10 px-3" id="jsFind">Find endpoints, secrets &amp; sinks</button>
+          </div>
+          <div class="small text-secondary mb-2" id="jsStatus"></div>
+          <div class="toolPre radius10"><pre class="m-0"><code id="jsOut" class="javascript"></code></pre></div>
+          <div class="text-center mt-3">
+            <button class="btn btn-light radius10 px-4" id="jsSwap"><i class="bi bi-arrow-up"></i> Output to input</button>
+            <button class="btn yellowBtn radius10 px-4" id="jsCopy">Copy output</button>
+          </div>
+        </div>
+      </div>
+      <!-- Favicon hash -->
+      <div class="tab-pane fade" id="pane-favicon" role="tabpanel">
+        <div class="bg-dark radius10 p-4">
+          <p class="text-secondary small mb-3">Computes the MurmurHash3 favicon hash used by Shodan (<code>http.favicon.hash</code>) and FOFA (<code>icon_hash</code>). Hosts serving the same icon usually belong to the same product or organisation, which helps find related assets and origin servers behind a CDN.</p>
+          <div class="input-group mb-2">
+            <input id="favUrl" class="form-control toolArea" placeholder="https://example.com/favicon.ico  (a site URL also works: /favicon.ico is used)">
+            <button class="btn yellowBtn px-4" id="favFetch">Fetch &amp; hash</button>
+          </div>
+          <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+            <label class="btn btn-light radius10 px-3 mb-0">Choose image file… <input type="file" id="favFile" accept="image/*,.ico" hidden></label>
+            <span class="text-secondary small">or paste base64 below</span>
+          </div>
+          <textarea id="favB64" class="form-control toolArea mono" rows="3" placeholder="Base64 of the favicon bytes (line breaks are ignored)"></textarea>
+          <div class="text-center my-3"><button class="btn btn-light radius10 px-4" id="favFromB64">Hash base64</button></div>
+          <div id="favResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="liveToast" class="toast toast-bg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-body toast-bg" id="toastDisplay"></div>
+    </div>
+  </div>
+
+  <script src="js/dist/bootstrap.bundle.min.js"></script>
+  <script src="js/dist/beautify.min.js"></script>
+  <script src="js/dist/highlight.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/extract.js"></script>
+  <script src="js/deobf.js"></script>
+  <script src="js/favhash.js"></script>
+  <script src="js/dist/acorn.js"></script>
+  <script src="js/dist/acorn-walk.js"></script>
+  <script src="js/sinks.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

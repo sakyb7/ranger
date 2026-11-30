@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Ranger",
+  "description": "Ranger: Web Page Security Analysis tool",
+  "version": "0.3.2",
+  "icons": {
+    "16": "img/ico/icon16.png",
+    "32": "img/ico/icon32.png",
+    "48": "img/ico/icon48.png",
+    "128": "img/ico/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "cookies",
+    "proxy",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "img/ico/icon16.png",
+      "32": "img/ico/icon32.png"
+    },
+    "default_popup": "index.html",
+    "default_title": "Ranger"
+  },
+  "background": {
+    "service_worker": "js/background.js",
+    "scripts": [
+      "js/common.js",
+      "js/background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "js/common.js",
+        "js/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ranger@ranger-extension",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
