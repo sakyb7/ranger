@@ -1,5 +1,14 @@
 # Ranger
 
+[![Release](https://img.shields.io/github/v/release/sakyb7/ranger?label=release&color=e6c13d)](https://github.com/sakyb7/ranger/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/sakyb7/ranger/total?color=blue)](https://github.com/sakyb7/ranger/releases)
+[![License: MIT](https://img.shields.io/github/license/sakyb7/ranger?color=green)](LICENSE)
+[![Chrome](https://img.shields.io/badge/Chrome-supported-4285F4?logo=googlechrome&logoColor=white)](#chrome-load-unpacked-recommended)
+[![Firefox](https://img.shields.io/badge/Firefox-121%2B-FF7139?logo=firefoxbrowser&logoColor=white)](#firefox-temporary-add-on)
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-orange)
+![No tracking](https://img.shields.io/badge/telemetry-none-brightgreen)
+[![Stars](https://img.shields.io/github/stars/sakyb7/ranger?style=social)](https://github.com/sakyb7/ranger/stargazers)
+
 **Ranger** is a browser extension for web security analysis and bug-bounty recon. It works in **Chrome** and **Firefox** (Manifest V3).
 
 It collects the attack surface of the page you are on, including links, scripts, inputs, endpoints, secrets and DOM XSS sinks. It also puts the everyday testing switches in one popup: proxy, custom headers, User-Agent, cookies and scope.
