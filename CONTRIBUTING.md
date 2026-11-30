@@ -11,7 +11,7 @@ Thanks for helping improve Ranger! Bug reports, false-positive reports, new dete
 - **Suggest a feature:** open an issue first so we can agree on the approach before you write code.
 - **Send a pull request:** see below.
 
-**Security vulnerabilities in Ranger itself** (for example, a page that can make Ranger leak data or run code): please **do not** open a public issue. Use [Report a vulnerability](../../security/advisories/new) on the Security tab so it can be fixed before it is disclosed.
+**Security vulnerabilities in Ranger itself** (for example, a page that can make Ranger leak data or run code): please **do not** open a public issue. Follow [SECURITY.md](SECURITY.md) and use [Report a vulnerability](../../security/advisories/new) on the Security tab, so it can be fixed before it is disclosed.
 
 ## Development setup
 
