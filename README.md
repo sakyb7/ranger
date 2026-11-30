@@ -1,13 +1,25 @@
-# Ranger
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/logo-light.png">
+    <img src="docs/logo-light.png" alt="Ranger logo" width="140">
+  </picture>
+</p>
 
-[![Release](https://img.shields.io/github/v/release/sakyb7/ranger?label=release&color=e6c13d)](https://github.com/sakyb7/ranger/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/sakyb7/ranger/total?color=blue)](https://github.com/sakyb7/ranger/releases)
-[![License: MIT](https://img.shields.io/github/license/sakyb7/ranger?color=green)](LICENSE)
-[![Chrome](https://img.shields.io/badge/Chrome-supported-4285F4?logo=googlechrome&logoColor=white)](#chrome-load-unpacked-recommended)
-[![Firefox](https://img.shields.io/badge/Firefox-121%2B-FF7139?logo=firefoxbrowser&logoColor=white)](#firefox-temporary-add-on)
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-orange)
-![No tracking](https://img.shields.io/badge/telemetry-none-brightgreen)
-[![Stars](https://img.shields.io/github/stars/sakyb7/ranger?style=social)](https://github.com/sakyb7/ranger/stargazers)
+<h1 align="center">Ranger</h1>
+
+<p align="center"><b>Web security recon in your browser, for Chrome and Firefox.</b></p>
+
+<p align="center">
+  <a href="https://github.com/sakyb7/ranger/releases/latest"><img src="https://img.shields.io/github/v/release/sakyb7/ranger?label=release&amp;color=e6c13d" alt="Release"></a>
+  <a href="https://github.com/sakyb7/ranger/releases"><img src="https://img.shields.io/github/downloads/sakyb7/ranger/total?color=blue" alt="Downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/sakyb7/ranger?color=green" alt="License: MIT"></a>
+  <a href="#chrome-load-unpacked-recommended"><img src="https://img.shields.io/badge/Chrome-supported-4285F4?logo=googlechrome&amp;logoColor=white" alt="Chrome"></a>
+  <a href="#firefox-temporary-add-on"><img src="https://img.shields.io/badge/Firefox-121%2B-FF7139?logo=firefoxbrowser&amp;logoColor=white" alt="Firefox"></a>
+  <img src="https://img.shields.io/badge/Manifest-V3-orange" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/telemetry-none-brightgreen" alt="No tracking">
+  <a href="https://github.com/sakyb7/ranger/stargazers"><img src="https://img.shields.io/github/stars/sakyb7/ranger?style=social" alt="Stars"></a>
+</p>
 
 **Ranger** is a browser extension for web security analysis and bug-bounty recon. It works in **Chrome** and **Firefox** (Manifest V3).
 
@@ -208,7 +220,7 @@ The Chrome package is signed with a private key at `../ranger-key.pem`, created 
 
 ```
 manifest.json        Extension manifest (Chrome + Firefox)
-docs/screenshots/    README images (not included in the packages)
+docs/                README logo and screenshots (not included in the packages)
 build.sh             Builds the .crx (Chrome) and .xpi (Firefox) packages
 index.html           Popup
 data.html            Site Data page
