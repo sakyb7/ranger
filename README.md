@@ -15,10 +15,14 @@
   <a href="https://github.com/sakyb7/ranger/releases"><img src="https://img.shields.io/github/downloads/sakyb7/ranger/total?color=blue" alt="Downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/sakyb7/ranger?color=green" alt="License: MIT"></a>
   <a href="#chrome-load-unpacked-recommended"><img src="https://img.shields.io/badge/Chrome-supported-4285F4?logo=googlechrome&amp;logoColor=white" alt="Chrome"></a>
-  <a href="#firefox-temporary-add-on"><img src="https://img.shields.io/badge/Firefox-121%2B-FF7139?logo=firefoxbrowser&amp;logoColor=white" alt="Firefox"></a>
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/"><img src="https://img.shields.io/amo/v/ranger-websecurity-extension?label=Firefox%20Add-ons&amp;logo=firefoxbrowser&amp;logoColor=white&amp;color=FF7139" alt="Firefox Add-ons"></a>
   <img src="https://img.shields.io/badge/Manifest-V3-orange" alt="Manifest V3">
   <img src="https://img.shields.io/badge/telemetry-none-brightgreen" alt="No tracking">
   <a href="https://github.com/sakyb7/ranger/stargazers"><img src="https://img.shields.io/github/stars/sakyb7/ranger?style=social" alt="Stars"></a>
+</p>
+
+<p align="center">
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/"><img src="https://img.shields.io/badge/Get%20it%20for-Firefox-FF7139?style=for-the-badge&amp;logo=firefoxbrowser&amp;logoColor=white" alt="Get Ranger for Firefox"></a>
 </p>
 
 **Ranger** is a browser extension for web security analysis and bug-bounty recon. It works in **Chrome** and **Firefox** (Manifest V3).
@@ -82,14 +86,14 @@ Every feature that is switched on gets a green border on its tile and a badge in
 
 ## Installation
 
-Ranger is not in the Chrome Web Store or on Firefox Add-ons yet. Install it with one of the methods below.
+Ranger is available on **[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/)**. It is not in the Chrome Web Store yet, so Chrome users load it from source. Pick the method for your browser:
 
 | Browser | Recommended method | Survives a browser restart? |
 |---|---|---|
 | Chrome, Edge, Brave, Opera | [Load unpacked](#chrome-load-unpacked-recommended) | ✅ Yes |
 | Chrome on Linux | [Load unpacked](#chrome-load-unpacked-recommended) or the [`.crx` file](#chrome-install-the-crx-file) | ✅ Yes |
-| Firefox | [Temporary add-on](#firefox-temporary-add-on) | ❌ No, load it again after a restart |
-| Firefox Developer Edition / Nightly / ESR | [`.xpi` file](#firefox-install-the-xpi-file) | ✅ Yes |
+| **Firefox** | **[Firefox Add-ons](#firefox-install-from-firefox-add-ons-recommended)**, with automatic updates | ✅ Yes |
+| Firefox (testing your own changes) | [Temporary add-on](#firefox-temporary-add-on) | ❌ No, load it again after a restart |
 
 ### Step 1: Download Ranger
 
@@ -102,7 +106,7 @@ Choose one:
   ```
 - **Packaged files (v0.3.3):**
   - Chrome: [⬇ ranger-0.3.3.crx](https://github.com/sakyb7/ranger/releases/download/v0.3.3/ranger-0.3.3.crx)
-  - Firefox: [⬇ ranger-0.3.3.xpi](https://github.com/sakyb7/ranger/releases/download/v0.3.3/ranger-0.3.3.xpi)
+  - Firefox: [⬇ ranger-0.3.3.xpi](https://github.com/sakyb7/ranger/releases/download/v0.3.3/ranger-0.3.3.xpi) (unsigned; most Firefox users should use [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/) instead)
 
   Older and newer versions are on the [Releases](../../releases) page.
 
@@ -137,9 +141,19 @@ If you already have Ranger loaded unpacked, remove that copy first so the two do
 
 ---
 
+### Firefox: Install from Firefox Add-ons (recommended)
+
+Works in normal Firefox 121 or newer, on Windows, macOS and Linux. Mozilla has signed it, and Firefox installs updates automatically.
+
+1. Open **[Ranger on Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/)**.
+2. Click **Add to Firefox**, then **Add** in the permission prompt.
+3. [Give Ranger access to websites](#firefox-allow-website-access) (required).
+
+If you have a temporary or `.xpi` copy of Ranger installed, remove it first in `about:addons`.
+
 ### Firefox: Temporary add-on
 
-This works in every Firefox version from 121 onwards. Firefox removes temporary add-ons when it closes, so repeat these steps after each restart.
+Use this to run Ranger from source, for example to test your own changes. It works in every Firefox version from 121 onwards. Firefox removes temporary add-ons when it closes, so repeat these steps after each restart.
 
 1. Go to `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…**.
@@ -148,7 +162,7 @@ This works in every Firefox version from 121 onwards. Firefox removes temporary 
 
 ### Firefox: Install the .xpi file
 
-The `.xpi` is not signed by Mozilla. Normal Firefox refuses it with "This add-on could not be verified". It installs permanently in **Firefox Developer Edition, Nightly or ESR**:
+Most people should use **[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/)** instead. The `.xpi` on the Releases page is not signed by Mozilla, so normal Firefox refuses it with "This add-on could not be verified". It installs permanently only in **Firefox Developer Edition, Nightly or ESR**:
 
 1. Go to `about:config` and accept the warning.
 2. Search for `xpinstall.signatures.required` and set it to **false** by double-clicking it.
@@ -173,6 +187,7 @@ To keep the icon visible, click the 🧩 extensions button in the toolbar, open 
 1. Download the new version. Replace the old folder's contents, or run `git pull` in it.
 2. Reload the extension:
    - **Chrome:** `chrome://extensions` → click ↻ on the Ranger card.
+   - **Firefox (Add-ons):** nothing to do. Firefox updates it automatically. To update right away: `about:addons` → ⚙ → **Check for Updates**.
    - **Firefox (temporary):** `about:debugging` → **Reload** on the Ranger card.
    - **Firefox (.xpi):** install the new `.xpi` the same way as before.
 3. If Ranger's popup shows *"Ranger's files were updated but the extension wasn't reloaded"*, click **Reload now**.
@@ -186,7 +201,7 @@ The popup's ☰ menu shows the installed version.
 | *Manifest file is missing or unreadable* | You selected the wrong folder. Pick the one that directly contains `manifest.json`. |
 | Popup is empty or says it can't read the page | Browser pages such as `chrome://`, `about:` and the Web Store cannot be analysed. Open a normal `http`/`https` site. |
 | Firefox: nothing is detected, cookies are empty | Allow website access (see [above](#firefox-allow-website-access)). |
-| Firefox: *This add-on could not be verified* | Normal Firefox only accepts signed add-ons. Use the [temporary add-on](#firefox-temporary-add-on) method or Developer Edition. |
+| Firefox: *This add-on could not be verified* | You opened the unsigned `.xpi`. Install from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/) instead. |
 | Chrome: *This extension is not listed in the Chrome Web Store* | You installed the `.crx` on Windows or macOS. Use [Load unpacked](#chrome-load-unpacked-recommended) instead. |
 | Proxy is on but Burp sees nothing from `localhost` | Browsers bypass the proxy for `localhost`/`127.0.0.1`. Use your machine's network IP or a hostname. |
 
