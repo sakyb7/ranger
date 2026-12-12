@@ -217,6 +217,77 @@ async function applyAll() {
   return { ok: proxy.ok && dnr.ok, proxy, dnr };
 }
 
+/* ================= Toolbar icon: active features ================= */
+// Any control-panel feature on: green border around the toolbar icon, and a green
+// badge with how many are on. Driven by storage changes, so it is right even when
+// a feature is switched from the Tools or Site Data page, or the popup is closed.
+
+const ACTIVE_GREEN = "#2f9e57";   // same green as the popup's active tiles and badges
+const FEATURE_LABELS = { scope: "scope", proxy: "proxy", headers: "headers", userAgent: "User-Agent", deobf: "deobfuscator" };
+const INDICATOR_KEYS = [KEYS.scope, KEYS.autoCollect, KEYS.proxy, KEYS.headers, KEYS.userAgent, KEYS.autoDeobf];
+const ICON_SIZES = [16, 32];
+let baseIcons = null;
+
+async function loadBaseIcons() {
+  if (!baseIcons) {
+    const loaded = {};
+    for (const size of ICON_SIZES) {
+      const blob = await (await fetch(api.runtime.getURL(`img/ico/icon${size}.png`))).blob();
+      loaded[size] = await createImageBitmap(blob);
+    }
+    baseIcons = loaded;
+  }
+  return baseIcons;
+}
+
+// The normal icon, shrunk slightly, inside a rounded green frame.
+function borderedIcon(img, size) {
+  const canvas = new OffscreenCanvas(size, size);
+  const g = canvas.getContext("2d");
+  const line = size <= 16 ? 2 : 3;
+  const pad = line;
+  g.drawImage(img, pad, pad, size - 2 * pad, size - 2 * pad);
+  g.strokeStyle = ACTIVE_GREEN;
+  g.lineWidth = line;
+  g.beginPath();
+  const o = line / 2;
+  if (g.roundRect) g.roundRect(o, o, size - line, size - line, size / 4);
+  else g.rect(o, o, size - line, size - line);
+  g.stroke();
+  return g.getImageData(0, 0, size, size);
+}
+
+async function updateActionIndicator() {
+  const active = await Ranger.getActiveFeatures();
+  const names = Object.keys(FEATURE_LABELS).filter((k) => active[k]);
+  const n = names.length;
+  if (n) {
+    const icons = await loadBaseIcons();
+    const imageData = {};
+    for (const size of ICON_SIZES) imageData[size] = borderedIcon(icons[size], size);
+    await api.action.setIcon({ imageData });
+    await api.action.setBadgeBackgroundColor({ color: ACTIVE_GREEN });
+    if (api.action.setBadgeTextColor) await api.action.setBadgeTextColor({ color: "#ffffff" });
+  } else {
+    await api.action.setIcon({ path: { 16: "/img/ico/icon16.png", 32: "/img/ico/icon32.png" } });
+  }
+  await api.action.setBadgeText({ text: n ? String(n) : "" });
+  await api.action.setTitle({ title: n ? `Ranger: ${n} active (${names.map((k) => FEATURE_LABELS[k]).join(", ")})` : "Ranger" });
+}
+
+let indicatorTimer = null;
+function scheduleIndicator() {
+  clearTimeout(indicatorTimer);
+  indicatorTimer = setTimeout(() => {
+    updateActionIndicator().catch((e) => console.warn("[Ranger] toolbar indicator:", e));
+  }, 50);
+}
+
+api.storage.onChanged.addListener((changes, area) => {
+  if (area === "sync" && INDICATOR_KEYS.some((k) => k in changes)) scheduleIndicator();
+});
+scheduleIndicator();
+
 /* ================= Fetch helpers (popup uses them; host permission bypasses CORS) ================= */
 
 async function readLimited(response, maxBytes) {

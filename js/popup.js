@@ -786,20 +786,19 @@
   }
 
   async function refreshActiveBadges() {
-    const [p, h, u, d, auto, scope] = await Promise.all([getSync(KEYS.proxy, {}), getSync(KEYS.headers, {}), getSync(KEYS.userAgent, {}),
-      getSync(KEYS.autoDeobf, false), getSync(KEYS.autoCollect, true), getScope()]);
+    const [on, scope] = await Promise.all([Ranger.getActiveFeatures(), getScope()]);
     // Green border on the control-panel tile of every feature that is switched on.
-    const tiles = { scopeTile: auto && scope.length > 0, proxyTile: !!p.enabled, headersTile: !!h.enabled, uaTile: !!u.enabled, deobfTile: !!d };
+    const tiles = { scopeTile: on.scope, proxyTile: on.proxy, headersTile: on.headers, uaTile: on.userAgent, deobfTile: on.deobf };
     for (const [id, on] of Object.entries(tiles)) {
       const t = $(id);
       if (t) t.classList.toggle("tileOn", on);
     }
     const box = clear($("activeBadges"));
     if (tiles.scopeTile) box.append(el("span", { class: "badge activeBadge", title: scope.length + " domain(s) in scope" }, "scope"));
-    if (p.enabled) box.append(el("span", { class: "badge activeBadge" }, "proxy"));
-    if (h.enabled) box.append(el("span", { class: "badge activeBadge" }, "headers"));
-    if (u.enabled) box.append(el("span", { class: "badge activeBadge" }, "UA"));
-    if (d) box.append(el("span", { class: "badge activeBadge" }, "deobf"));
+    if (on.proxy) box.append(el("span", { class: "badge activeBadge" }, "proxy"));
+    if (on.headers) box.append(el("span", { class: "badge activeBadge" }, "headers"));
+    if (on.userAgent) box.append(el("span", { class: "badge activeBadge" }, "UA"));
+    if (on.deobf) box.append(el("span", { class: "badge activeBadge" }, "deobf"));
   }
 
   async function initProxy() {

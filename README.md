@@ -100,9 +100,9 @@ Choose one:
   ```bash
   git clone https://github.com/sakyb7/ranger.git
   ```
-- **Packaged files (v0.3.2):**
-  - Chrome: [⬇ ranger-0.3.2.crx](https://github.com/sakyb7/ranger/releases/download/v0.3.2/ranger-0.3.2.crx)
-  - Firefox: [⬇ ranger-0.3.2.xpi](https://github.com/sakyb7/ranger/releases/download/v0.3.2/ranger-0.3.2.xpi)
+- **Packaged files (v0.3.3):**
+  - Chrome: [⬇ ranger-0.3.3.crx](https://github.com/sakyb7/ranger/releases/download/v0.3.3/ranger-0.3.3.crx)
+  - Firefox: [⬇ ranger-0.3.3.xpi](https://github.com/sakyb7/ranger/releases/download/v0.3.3/ranger-0.3.3.xpi)
 
   Older and newer versions are on the [Releases](../../releases) page.
 
@@ -128,7 +128,7 @@ This works in Chrome, Edge, Brave, Opera and other Chromium browsers, on Windows
 
 This only works **on Linux**. On Windows and macOS, Chrome blocks `.crx` files from outside the Chrome Web Store, so use [Load unpacked](#chrome-load-unpacked-recommended) there.
 
-1. Download **[ranger-0.3.2.crx](https://github.com/sakyb7/ranger/releases/download/v0.3.2/ranger-0.3.2.crx)**.
+1. Download **[ranger-0.3.3.crx](https://github.com/sakyb7/ranger/releases/download/v0.3.3/ranger-0.3.3.crx)**.
 2. Go to `chrome://extensions` and turn on **Developer mode**.
 3. **Drag the `.crx` file** from your file manager onto the extensions page.
 4. Click **Add extension** in the confirmation box.
@@ -152,9 +152,9 @@ The `.xpi` is not signed by Mozilla. Normal Firefox refuses it with "This add-on
 
 1. Go to `about:config` and accept the warning.
 2. Search for `xpinstall.signatures.required` and set it to **false** by double-clicking it.
-3. Download **[ranger-0.3.2.xpi](https://github.com/sakyb7/ranger/releases/download/v0.3.2/ranger-0.3.2.xpi)**.
+3. Download **[ranger-0.3.3.xpi](https://github.com/sakyb7/ranger/releases/download/v0.3.3/ranger-0.3.3.xpi)**.
 4. Go to `about:addons`, click the ⚙ gear icon and choose **Install Add-on From File…**.
-5. Select `ranger-0.3.2.xpi` and click **Add**.
+5. Select `ranger-0.3.3.xpi` and click **Add**.
 6. [Give Ranger access to websites](#firefox-allow-website-access) (required).
 
 ### Firefox: Allow website access

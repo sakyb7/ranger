@@ -42,6 +42,22 @@
     return setSync(KEYS.scope, [...new Set(arr)]);
   }
 
+  // Control-panel features that are switched on. One rule for the popup tiles,
+  // the popup header badges and the toolbar icon, so they always agree.
+  async function getActiveFeatures() {
+    const [auto, scope, proxy, headers, ua, deobf] = await Promise.all([
+      getSync(KEYS.autoCollect, true), getScope(), getSync(KEYS.proxy, {}),
+      getSync(KEYS.headers, {}), getSync(KEYS.userAgent, {}), getSync(KEYS.autoDeobf, false)
+    ]);
+    return {
+      scope: !!auto && scope.length > 0,
+      proxy: !!(proxy && proxy.enabled),
+      headers: !!(headers && headers.enabled),
+      userAgent: !!(ua && ua.enabled),
+      deobf: !!deobf
+    };
+  }
+
   /* ---------- scope ---------- */
   // Accepts "example.com", "*.example.com", "sub.example.com", "localhost", IPv4.
   // Pasted URLs are reduced to their hostname.
@@ -138,7 +154,7 @@
 
   root.Ranger = {
     api, isFirefox, KEYS,
-    getSync, setSync, getScope, saveScope,
+    getSync, setSync, getScope, saveScope, getActiveFeatures,
     normalizeDomain, isValidDomain, scopeBase, hostInScope,
     uniq, isHttpUrl, isJsContentType, isPrivateHost, filterPageTargets, sendMessage
   };

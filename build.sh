@@ -41,6 +41,7 @@ else
 fi
 [ -f "$WORK/chrome.crx" ] || { echo "Chrome packing failed"; exit 1; }
 mv "$WORK/chrome.crx" "$ROOT/ranger-$VERSION.crx"
+chmod 644 "$ROOT/ranger-$VERSION.crx"
 
 # ---------- Firefox: drop the Chrome-only service_worker key ----------
 stage "$WORK/firefox"
