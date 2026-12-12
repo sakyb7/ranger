@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds installable packages into this folder:
 #   ranger-<version>.crx   Chrome (signed with a private key kept OUTSIDE the repo)
-#   ranger-<version>.xpi   Firefox (unsigned; see README)
+#   ranger-<version>-chrome-webstore.zip   Chrome Web Store upload (the store signs it)
+#   ranger-<version>.xpi   Firefox (unsigned; upload to addons.mozilla.org to get it signed)
 # Usage: ./build.sh            (key defaults to ../ranger-key.pem, created on first run)
 #        RANGER_KEY=/path/key.pem ./build.sh
 set -euo pipefail
@@ -30,6 +31,10 @@ m.pop("browser_specific_settings", None)
 json.dump(m, open(p, "w"), indent=2)
 EOF
 
+# Chrome Web Store: a plain zip with manifest.json at its root.
+rm -f "$ROOT/ranger-$VERSION-chrome-webstore.zip"
+(cd "$WORK/chrome" && zip -qr -X "$ROOT/ranger-$VERSION-chrome-webstore.zip" .)
+
 if [ -z "$CHROME" ]; then echo "Chrome/Chromium not found (set CHROME=/path/to/chrome)"; exit 1; fi
 if [ ! -f "$KEY" ]; then
   echo "No key at $KEY: Chrome will create one (keep it safe, never commit it)."
@@ -55,4 +60,4 @@ rm -f "$ROOT/ranger-$VERSION.xpi"
 (cd "$WORK/firefox" && zip -qr -X "$ROOT/ranger-$VERSION.xpi" .)
 
 echo "Built:"
-ls -l "$ROOT/ranger-$VERSION.crx" "$ROOT/ranger-$VERSION.xpi"
+ls -l "$ROOT/ranger-$VERSION-chrome-webstore.zip" "$ROOT/ranger-$VERSION.crx" "$ROOT/ranger-$VERSION.xpi"
