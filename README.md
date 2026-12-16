@@ -14,7 +14,7 @@
   <a href="https://github.com/sakyb7/ranger/releases/latest"><img src="https://img.shields.io/github/v/release/sakyb7/ranger?label=release&amp;color=e6c13d" alt="Release"></a>
   <a href="https://github.com/sakyb7/ranger/releases"><img src="https://img.shields.io/github/downloads/sakyb7/ranger/total?color=blue" alt="Downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/sakyb7/ranger?color=green" alt="License: MIT"></a>
-  <a href="#chrome-load-unpacked-recommended"><img src="https://img.shields.io/badge/Chrome-supported-4285F4?logo=googlechrome&amp;logoColor=white" alt="Chrome"></a>
+  <a href="https://chromewebstore.google.com/detail/ranger/gpbbhoiopcannpghjobkkejgkjnadmml"><img src="https://img.shields.io/badge/Chrome%20Web%20Store-available-4285F4?logo=googlechrome&amp;logoColor=white" alt="Chrome Web Store"></a>
   <a href="https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/"><img src="https://img.shields.io/amo/v/ranger-websecurity-extension?label=Firefox%20Add-ons&amp;logo=firefoxbrowser&amp;logoColor=white&amp;color=FF7139" alt="Firefox Add-ons"></a>
   <img src="https://img.shields.io/badge/Manifest-V3-orange" alt="Manifest V3">
   <img src="https://img.shields.io/badge/telemetry-none-brightgreen" alt="No tracking">
@@ -22,6 +22,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/ranger/gpbbhoiopcannpghjobkkejgkjnadmml"><img src="https://img.shields.io/badge/Get%20it%20for-Chrome-4285F4?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Get Ranger for Chrome"></a>
   <a href="https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/"><img src="https://img.shields.io/badge/Get%20it%20for-Firefox-FF7139?style=for-the-badge&amp;logo=firefoxbrowser&amp;logoColor=white" alt="Get Ranger for Firefox"></a>
 </p>
 
@@ -86,16 +87,18 @@ Every feature that is switched on gets a green border on its tile and a badge in
 
 ## Installation
 
-Ranger is available on **[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/)**. It is not in the Chrome Web Store yet, so Chrome users load it from source. Pick the method for your browser:
+Ranger is available on the **[Chrome Web Store](https://chromewebstore.google.com/detail/ranger/gpbbhoiopcannpghjobkkejgkjnadmml)** and **[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/)**. Both update automatically. Pick the method for your browser:
 
 | Browser | Recommended method | Survives a browser restart? |
 |---|---|---|
-| Chrome, Edge, Brave, Opera | [Load unpacked](#chrome-load-unpacked-recommended) | ✅ Yes |
-| Chrome on Linux | [Load unpacked](#chrome-load-unpacked-recommended) or the [`.crx` file](#chrome-install-the-crx-file) | ✅ Yes |
+| **Chrome, Edge, Brave, Opera** | **[Chrome Web Store](#chrome-install-from-the-chrome-web-store-recommended)**, with automatic updates | ✅ Yes |
+| Chrome (testing your own changes) | [Load unpacked](#chrome-load-unpacked) | ✅ Yes |
 | **Firefox** | **[Firefox Add-ons](#firefox-install-from-firefox-add-ons-recommended)**, with automatic updates | ✅ Yes |
 | Firefox (testing your own changes) | [Temporary add-on](#firefox-temporary-add-on) | ❌ No, load it again after a restart |
 
-### Step 1: Download Ranger
+### Installing from source or a package file
+
+You only need this for Load unpacked, the temporary add-on or the package files. Store users can skip to [their browser's section](#chrome-install-from-the-chrome-web-store-recommended).
 
 Choose one:
 
@@ -114,9 +117,20 @@ Keep the folder somewhere permanent, such as your Documents folder. Chrome loads
 
 ---
 
-### Chrome: Load unpacked (recommended)
+### Chrome: Install from the Chrome Web Store (recommended)
 
-This works in Chrome, Edge, Brave, Opera and other Chromium browsers, on Windows, macOS and Linux.
+Works in Chrome, Edge, Brave, Opera and other Chromium browsers, on Windows, macOS and Linux. Google installs updates automatically.
+
+1. Open **[Ranger on the Chrome Web Store](https://chromewebstore.google.com/detail/ranger/gpbbhoiopcannpghjobkkejgkjnadmml)**.
+2. Click **Add to Chrome**, then **Add extension**.
+   Edge: first click **Allow extensions from other stores** on the banner.
+3. Click the 🧩 **puzzle-piece icon** in the toolbar, then the 📌 **pin** next to Ranger, so its icon stays visible.
+
+If you have Ranger loaded unpacked or from the `.crx`, remove that copy in `chrome://extensions` first. The store copy has a different extension ID, so the two would run side by side.
+
+### Chrome: Load unpacked
+
+Use this to run Ranger from source, for example to test your own changes. This works in Chrome, Edge, Brave, Opera and other Chromium browsers, on Windows, macOS and Linux.
 
 1. Open a new tab and go to `chrome://extensions`.
    Edge: `edge://extensions` · Brave: `brave://extensions` · Opera: `opera://extensions`
@@ -130,7 +144,7 @@ This works in Chrome, Edge, Brave, Opera and other Chromium browsers, on Windows
 
 ### Chrome: Install the .crx file
 
-This only works **on Linux**. On Windows and macOS, Chrome blocks `.crx` files from outside the Chrome Web Store, so use [Load unpacked](#chrome-load-unpacked-recommended) there.
+Most people should use the **[Chrome Web Store](https://chromewebstore.google.com/detail/ranger/gpbbhoiopcannpghjobkkejgkjnadmml)** instead. The `.crx` only works **on Linux**; on Windows and macOS, Chrome blocks `.crx` files from outside the Chrome Web Store.
 
 1. Download **[ranger-0.3.3.crx](https://github.com/sakyb7/ranger/releases/download/v0.3.3/ranger-0.3.3.crx)**.
 2. Go to `chrome://extensions` and turn on **Developer mode**.
@@ -186,7 +200,8 @@ To keep the icon visible, click the 🧩 extensions button in the toolbar, open 
 
 1. Download the new version. Replace the old folder's contents, or run `git pull` in it.
 2. Reload the extension:
-   - **Chrome:** `chrome://extensions` → click ↻ on the Ranger card.
+   - **Chrome (Web Store):** nothing to do. Chrome updates it automatically.
+   - **Chrome (unpacked):** `chrome://extensions` → click ↻ on the Ranger card.
    - **Firefox (Add-ons):** nothing to do. Firefox updates it automatically. To update right away: `about:addons` → ⚙ → **Check for Updates**.
    - **Firefox (temporary):** `about:debugging` → **Reload** on the Ranger card.
    - **Firefox (.xpi):** install the new `.xpi` the same way as before.
@@ -202,7 +217,7 @@ The popup's ☰ menu shows the installed version.
 | Popup is empty or says it can't read the page | Browser pages such as `chrome://`, `about:` and the Web Store cannot be analysed. Open a normal `http`/`https` site. |
 | Firefox: nothing is detected, cookies are empty | Allow website access (see [above](#firefox-allow-website-access)). |
 | Firefox: *This add-on could not be verified* | You opened the unsigned `.xpi`. Install from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ranger-websecurity-extension/) instead. |
-| Chrome: *This extension is not listed in the Chrome Web Store* | You installed the `.crx` on Windows or macOS. Use [Load unpacked](#chrome-load-unpacked-recommended) instead. |
+| Chrome: *This extension is not listed in the Chrome Web Store* | You installed the `.crx` on Windows or macOS. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/ranger/gpbbhoiopcannpghjobkkejgkjnadmml) instead. |
 | Proxy is on but Burp sees nothing from `localhost` | Browsers bypass the proxy for `localhost`/`127.0.0.1`. Use your machine's network IP or a hostname. |
 
 ### Building the packages yourself
@@ -211,7 +226,7 @@ The popup's ☰ menu shows the installed version.
 ./build.sh
 ```
 
-This creates `ranger-<version>.crx` and `ranger-<version>.xpi` in the project folder. It needs Chrome or Chromium, `python3` and `zip`.
+This creates `ranger-<version>.crx`, `ranger-<version>.xpi` and `ranger-<version>-chrome-webstore.zip` (for uploading to the Chrome Web Store) in the project folder. It needs Chrome or Chromium, `python3` and `zip`.
 
 The Chrome package is signed with a private key at `../ranger-key.pem`, created on the first build. Keep that key and reuse it: it fixes the extension's ID, so updates replace the installed copy. **Never commit the key.** `.gitignore` already excludes `*.pem`, `*.crx` and `*.xpi`.
 
